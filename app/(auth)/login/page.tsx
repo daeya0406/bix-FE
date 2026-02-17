@@ -9,12 +9,13 @@ import { Icon } from "@/shared/ui/Icons";
 import Link from "next/link";
 import { useState } from "react";
 import { Card } from "@/shared/ui/Card/Card";
-import { useRouter } from "next/navigation"; // 1. 리다이렉트용
-import { apiRequest } from "@/shared/api/auth"; // 2. 아까 만든 만능 래퍼
+import { useRouter } from "next/navigation";
+import { apiRequest, setTokens } from "@/shared/api/auth";
+import { toast } from "@/shared/ui/Toast";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter(); // 라우터 초기화
+  const router = useRouter();
 
   const {
     register,
@@ -29,11 +30,13 @@ export default function LoginPage() {
     },
   });
 
-  // ✅ 핵심: 진짜 로그인 로직
+  // 로그인 로직
   const onSubmit = async (data: LoginInput) => {
     try {
-      // 래퍼를 호출하면서 '메서드'와 '바디'를 넘깁니다.
-      const response = await apiRequest("/auth/signin", {
+      const response = await apiRequest<{
+        accessToken: string;
+        refreshToken?: string;
+      }>("/auth/signin", {
         method: "POST",
         body: JSON.stringify({
           username: data.email,
@@ -41,13 +44,17 @@ export default function LoginPage() {
         }),
       });
 
-      // 🎁 서버가 준 토큰을 쿠키에 쏙!
-      document.cookie = `accessToken=${response.accessToken}; path=/; max-age=3600;`;
+      setTokens(response.accessToken);
 
-      alert("로그인 성공!");
-      router.push("/"); // 메인으로 런!
-    } catch (err: any) {
-      alert(err.message);
+      toast.success("로그인 성공!");
+      router.push("/boards");
+    } catch (err) {
+      const errorMessage =
+        err instanceof Error ? err.message : "알 수 없는 에러가 발생했습니다.";
+
+      toast.error(errorMessage);
+
+      console.error("Login Error:", err);
     }
   };
 
@@ -98,19 +105,19 @@ export default function LoginPage() {
                   로그인 유지
                 </span>
               </label>
-              <Link
+              {/* <Link
                 href="#"
                 className="font-medium text-primary hover:underline"
               >
                 비밀번호 찾기
-              </Link>
+              </Link> */}
             </div>
 
             <Button
               type="submit"
               size="full"
               radius="lg"
-              isLoading={isSubmitting} // 6. react-hook-form의 로딩 상태 연결
+              isLoading={isSubmitting}
               className="h-12 text-lg shadow-lg shadow-primary/20"
             >
               로그인

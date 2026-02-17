@@ -56,8 +56,7 @@
 /* 기본 스타일 */
 @layer base {
   body {
-    @apply font-sans antialiased tracking-tight text-base;
-    color: var(--color-foreground);
+    @apply font-sans antialiased tracking-tight text-base text-gray-900;
     background-color: var(--color-background);
   }
 

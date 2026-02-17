@@ -23,7 +23,7 @@ export const buttonStyles = tv({
         root: "bg-white text-gray-900 border-gray-200 hover:bg-gray-50",
       },
       outline: {
-        root: "border-primary text-primary hover:bg-primary/5",
+        root: "border-gray-500 text-gray-500 hover:bg-gray-500/5",
       },
       ghost: {
         root: "bg-transparent text-gray-600 hover:bg-gray-100 hover:text-gray-900 border-transparent",

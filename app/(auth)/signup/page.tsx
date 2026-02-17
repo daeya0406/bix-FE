@@ -39,8 +39,13 @@ export default function SignupPage() {
 
       toast.success("회원가입에 성공했습니다! 로그인해주세요.");
       router.push("/login");
-    } catch (err: any) {
-      toast.error(err.message || "회원가입 중 오류가 발생했습니다.");
+    } catch (err) {
+      const errorMessage =
+        err instanceof Error ? err.message : "회원가입 중 오류가 발생했습니다.";
+
+      toast.error(errorMessage);
+
+      console.error("Signup Error:", err);
     }
   };
 

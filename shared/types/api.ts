@@ -60,11 +60,11 @@ export const API_ENDPOINTS = {
     refresh: "/auth/refresh",
   },
   board: {
-    list: "/posts",
-    detail: (id: string | number) => `/posts/${id}`,
-    create: "/posts",
-    update: (id: string | number) => `/posts/${id}`,
-    delete: (id: string | number) => `/posts/${id}`,
-    categories: "/posts/categories",
+    list: "/boards",
+    create: "/boards",
+    detail: (id: string | number) => `/boards/${id}`,
+    update: (id: string | number) => `/boards/${id}`,
+    delete: (id: string | number) => `/boards/${id}`,
+    categories: "/boards/categories",
   },
 } as const;
